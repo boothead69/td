@@ -7,7 +7,10 @@ $pos = strpos(__DIR__, '/public_html');      // pasta acima de public_html, nunc
 $dataDir = $pos !== false ? substr(__DIR__, 0, $pos) : dirname(__DIR__);
 $mode    = (string)($_GET['mode'] ?? '');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') { $peek = json_decode((string)file_get_contents('php://input'), true) ?: []; $mode = (string)($peek['mode'] ?? ''); }
-$file    = preg_match('/^d\d{8}$/', $mode) ? $dataDir . '/enxame-daily-' . substr($mode, 1) . '.json' : $dataDir . '/enxame-ranking.json';
+if (preg_match('/^d\d{8}$/', $mode))          $file = $dataDir . '/enxame-daily-' . substr($mode, 1) . '.json';
+elseif (preg_match('/^e\d{8}$/', $mode))      $file = $dataDir . '/enxame-ldaily-' . substr($mode, 1) . '.json';
+elseif (preg_match('/^l(cruz|serpente)$/', $mode)) $file = $dataDir . '/enxame-lanes-' . substr($mode, 1) . '.json';
+else                                           $file = $dataDir . '/enxame-ranking.json';
 $rlFile  = $dataDir . '/enxame-ratelimit.json';
 $KEEP    = 200;
 
